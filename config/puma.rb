@@ -36,8 +36,9 @@ plugin :tmp_restart
 # Run the Solid Queue supervisor inside of Puma for single-server deployments
 # Run Solid Queue inside Puma in production unless a separate worker is
 # configured (set SOLID_QUEUE_IN_PUMA=false to opt out).
-run_queue_in_puma = ENV.fetch("SOLID_QUEUE_IN_PUMA") { ENV.fetch("RAILS_ENV", "development") == "production" ? "true" : "" }
-plugin :solid_queue if run_queue_in_puma.to_s.match?(/\A(1|true|yes)\z/i)
+# Hatchbox runs Solid Queue as its own service, so Puma must not start a second
+# copy (two copies doubled the memory). SOLID_QUEUE_IN_PUMA_FORCE=1 turns it on.
+plugin :solid_queue if ENV["SOLID_QUEUE_IN_PUMA_FORCE"]
 
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
