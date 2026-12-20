@@ -17,3 +17,7 @@ production:
     class: GithubReposFetchJob
     queue: default
     schedule: every day at 6am
+  contributions_sync:
+    class: ContributionsSyncJob
+    queue: default
+    schedule: every day at 6:30am

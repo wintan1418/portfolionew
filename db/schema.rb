@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_13_003000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -88,6 +88,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_13_003000) do
     t.string "budget_range"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "contributions", force: :cascade do |t|
+    t.string "repo", null: false
+    t.integer "number", null: false
+    t.string "title", null: false
+    t.string "url", null: false
+    t.string "state", default: "open", null: false
+    t.datetime "opened_at"
+    t.datetime "merged_at"
+    t.boolean "hidden", default: false, null: false
+    t.integer "repo_stars", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["repo", "number"], name: "index_contributions_on_repo_and_number", unique: true
   end
 
   create_table "educations", force: :cascade do |t|

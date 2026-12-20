@@ -1,0 +1,9 @@
+<li class="oss-row py-3">
+  <%= link_to pr.url, target: "_blank", rel: "noopener", class: "group flex items-start gap-3" do %>
+    <span class="oss-pill <%= pr.merged? ? 'oss-pill-merged' : 'oss-pill-open' %> mt-0.5"><%= pr.merged? ? "Merged" : "In review" %></span>
+    <span class="min-w-0">
+      <span class="block text-sm text-ink leading-snug group-hover:underline underline-offset-4"><%= pr.title.delete_suffix(" [ci skip]") %></span>
+      <span class="block mt-0.5 text-xs text-ink-3">#<%= pr.number %><% if pr.date %> · <%= pr.date.strftime("%b %Y") %><% end %></span>
+    </span>
+  <% end %>
+</li>
