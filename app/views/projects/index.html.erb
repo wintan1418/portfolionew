@@ -2,21 +2,21 @@
   <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
     <h1 class="display-serif text-5xl sm:text-6xl" data-reveal="up">Featured Work</h1>
     <p class="mt-5 max-w-xl text-[15px] sm:text-base text-ink-2 leading-relaxed" data-reveal="up" data-reveal-delay="0.05">A selection of products, experiments and client work I've built. Each project is a real solution to a real problem.</p>
-    <div class="mt-7 flex flex-wrap items-center gap-2" data-reveal="fade" data-reveal-delay="0.1">
-      <%= link_to "All", projects_path, data: { turbo_frame: "projects", turbo_action: "advance" }, class: "chip #{'chip-active' if params[:type].blank? && params[:tech].blank?}" %>
-      <% @types.each do |type| %>
-        <%= link_to Project::TYPES[type] || type.titleize, projects_path(type: type), data: { turbo_frame: "projects", turbo_action: "advance" }, class: "chip #{'chip-active' if params[:type] == type}" %>
-      <% end %>
-      <% @all_tech.first(4).each do |tech| %>
-        <%= link_to tech, projects_path(tech: tech), data: { turbo_frame: "projects", turbo_action: "advance" }, class: "chip #{'chip-active' if params[:tech] == tech}" %>
-      <% end %>
-    </div>
   </div>
 </section>
 
-<section class="pb-20">
+<section class="pt-7 pb-20">
   <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
     <%= turbo_frame_tag "projects", target: "_top" do %>
+      <div class="mb-8 flex flex-wrap items-center gap-2">
+        <%= link_to "All", projects_path, data: { turbo_frame: "projects", turbo_action: "advance" }, class: "chip #{'chip-active' if params[:type].blank? && params[:tech].blank?}" %>
+        <% @types.each do |type| %>
+          <%= link_to Project::TYPES[type] || type.titleize, projects_path(type: type), data: { turbo_frame: "projects", turbo_action: "advance" }, class: "chip #{'chip-active' if params[:type] == type}" %>
+        <% end %>
+        <% @all_tech.first(4).each do |tech| %>
+          <%= link_to tech, projects_path(tech: tech), data: { turbo_frame: "projects", turbo_action: "advance" }, class: "chip #{'chip-active' if params[:tech] == tech}" %>
+        <% end %>
+      </div>
       <% if @projects.any? %>
         <% lead, *rest = @projects.to_a %>
         <div data-controller="reveal">
@@ -58,8 +58,10 @@
       <% else %>
         <div class="card p-12 text-center text-ink-2">Nothing here yet. <%= link_to "Show everything", projects_path, class: "underline underline-offset-4", data: { turbo_frame: "projects" } %></div>
       <% end %>
+      <%# Under All and Open source, the upstream PRs follow the projects. %>
+      <% if params[:tech].blank? && params[:type].in?([ nil, "", "open_source" ]) %>
+        <%= render "projects/contributions" %>
+      <% end %>
     <% end %>
   </div>
 </section>
-
-<%= render "projects/contributions" %>
