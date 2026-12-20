@@ -80,6 +80,19 @@ class ContributionsTest < ActionDispatch::IntegrationTest
     assert_equal [ "rails/rails", "small/lib" ], Contribution.by_project.map(&:first)
   end
 
+  test "the Open source filter shows the PRs and marks its chip; other filters don't" do
+    Contribution.create!(repo: "rails/rails", number: 1, title: "Fix", url: "https://github.com/rails/rails/pull/1", state: "merged")
+    Project.update_all(project_type: "open_source")
+
+    get projects_url(type: "open_source"), headers: HEADERS
+    assert_select "#projects #open-source"
+    assert_select "#projects a.chip-active", "Open source"
+
+    get projects_url(type: "client"), headers: HEADERS
+    assert_select "#open-source", count: 0
+    assert_select "#projects a.chip-active", count: 0
+  end
+
   test "the Work page has no empty section before anything is synced" do
     get projects_url, headers: HEADERS
     assert_select "#open-source", count: 0
