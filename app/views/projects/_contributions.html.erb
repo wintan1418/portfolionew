@@ -1,0 +1,42 @@
+<%# Open source pull requests synced from GitHub (ContributionsSyncJob). %>
+<% groups = Contribution.by_project %>
+<% if groups.any? %>
+  <% all = groups.flat_map(&:last) %>
+  <section id="open-source" class="pb-24" data-controller="reveal">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between" data-reveal="up">
+        <div class="max-w-xl">
+          <p class="text-xs text-ink-3">Open source</p>
+          <h2 class="display-serif mt-2 text-4xl sm:text-5xl">Contributions upstream</h2>
+          <p class="mt-4 text-[15px] text-ink-2 leading-relaxed">Fixes, tests and docs I've sent to the tools I build with: Rails and the libraries around it. Each one starts from a real bug or a wrong example, with a test or a check that proves it.</p>
+        </div>
+        <div class="flex gap-10">
+          <div><p class="oss-stat"><%= all.count(&:merged?) %></p><p class="oss-stat-label">merged</p></div>
+          <div><p class="oss-stat"><%= all.count { |c| !c.merged? } %></p><p class="oss-stat-label">in review</p></div>
+          <div><p class="oss-stat"><%= groups.size %></p><p class="oss-stat-label"><%= "project".pluralize(groups.size) %></p></div>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        <% groups.each_with_index do |(repo, prs), i| %>
+          <article class="card p-5 sm:p-6 min-w-0" data-reveal="up" data-reveal-delay="<%= [i * 0.04, 0.2].min %>">
+            <header class="flex items-baseline justify-between gap-4">
+              <h3 class="font-semibold tracking-tight text-ink truncate"><%= link_to repo, "https://github.com/#{repo}", target: "_blank", rel: "noopener", class: "hover:underline underline-offset-4" %></h3>
+              <p class="text-xs text-ink-3 shrink-0"><%= prs.count(&:merged?) %> merged<% if prs.any? { |c| !c.merged? } %> · <%= prs.count { |c| !c.merged? } %> in review<% end %></p>
+            </header>
+            <ul class="mt-4">
+              <% shown, more = prs.first(4), prs.drop(4) %>
+              <% shown.each do |pr| %><%= render "projects/contribution", pr: pr %><% end %>
+            </ul>
+            <% if more.any? %>
+              <details class="oss-more">
+                <summary class="mt-2 text-sm text-ink-2 hover:text-ink">Show <%= more.size %> more</summary>
+                <ul><% more.each do |pr| %><%= render "projects/contribution", pr: pr %><% end %></ul>
+              </details>
+            <% end %>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>

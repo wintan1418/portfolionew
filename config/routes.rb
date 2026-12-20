@@ -54,6 +54,9 @@ Rails.application.routes.draw do
       end
     end
 
+    resources :contributions, only: [ :index, :update ] do
+      post :sync, on: :collection
+    end
     resources :experiences
     resources :educations
     resources :skills

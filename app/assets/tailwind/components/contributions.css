@@ -1,0 +1,47 @@
+/* Open source contributions on the Work page (projects/_contributions).
+   Prefix: oss-. Status colours follow GitHub's: purple for merged, green
+   for open, tuned for the dark (default) and light themes. */
+
+.oss-stat {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.oss-stat-label {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.oss-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.oss-pill::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.oss-pill-merged { background: rgba(163, 113, 247, 0.16); color: #c4a5fb; }
+.oss-pill-open { background: rgba(63, 185, 80, 0.15); color: #6fdd8b; }
+.light .oss-pill-merged { background: rgba(130, 80, 223, 0.12); color: #6e40c9; }
+.light .oss-pill-open { background: rgba(26, 127, 55, 0.12); color: #1a7f37; }
+
+.oss-row + .oss-row { border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+
+.oss-more summary { list-style: none; cursor: pointer; }
+.oss-more summary::-webkit-details-marker { display: none; }
+.oss-more[open] summary { display: none; }

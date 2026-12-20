@@ -25,6 +25,15 @@ class Profile < ApplicationRecord
     }
   end
 
+  # "https://github.com/wintan1418/" -> "wintan1418"
+  def github_username
+    return if github_url.blank?
+
+    URI.parse(github_url.strip).path.to_s.split("/").reject(&:blank?).first
+  rescue URI::InvalidURIError
+    github_url.strip.split("/").last
+  end
+
   def computed_years_experience
     started = Experience.minimum(:start_date)
     return 0 unless started
